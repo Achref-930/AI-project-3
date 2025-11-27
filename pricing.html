@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  background-color: #f5f5f5;
+}
+
+.pricing {
+width: 300px;
+background-color: #fff;
+box-shadow: 0 0 10px #ccc;
+padding: 20px;
+text-align: center;
+border-radius: 8px;
+margin: 10px;
+}
+
+.title {
+font-size: 22px;
+font-weight: bold;
+}
+
+.price {
+font-size: 18px;
+color: green;
+}
+
+.features {
+list-style: none;
+padding-left: 0;
+}
+
+.features li {
+padding: 8px 0;
+border-bottom: 1px solid #eee;
+}
+
+.features li:last-child {
+border-bottom: none;
+}
+
+.btn {
+background: blue;
+color: white;
+padding: 10px 20px;
+border: none;
+margin-top: 10px;
+cursor: pointer;
+border-radius: 4px;
+width: 100%;
+font-size: 16px;
+}
+
+.btn:hover {
+background: darkblue;
+}
+</style>
+</head>
+<body>
+
+<div id="card-container"></div>
+
+<script>
+function createCard(title, price, features) {
+  const card = document.createElement('div');
+  card.className = 'pricing';
+
+  const titleEl = document.createElement('h2');
+  titleEl.className = 'title';
+  titleEl.textContent = title;
+
+  const priceEl = document.createElement('p');
+  priceEl.className = 'price';
+  priceEl.textContent = price;
+
+  const featuresEl = document.createElement('ul');
+  featuresEl.className = 'features';
+  
+  features.forEach(feature => {
+    const li = document.createElement('li');
+    li.textContent = feature;
+    featuresEl.appendChild(li);
+  });
+
+  const btn = document.createElement('button');
+  btn.className = 'btn';
+  btn.textContent = 'Start Trial';
+
+  card.appendChild(titleEl);
+  card.appendChild(priceEl);
+  card.appendChild(featuresEl);
+  card.appendChild(btn);
+
+  return card;
+}
+
+const container = document.getElementById('card-container');
+// Re-create the original card
+container.appendChild(createCard(
+  'Basic Plan', 
+  '$9.99 /month', 
+  ['1 GB Storage', 'Basic Support', 'All Core Features']
+));
+</script>
+
+</body>
+</html>
